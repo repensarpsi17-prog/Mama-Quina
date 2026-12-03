@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, Bell, Building2, CalendarDays, ChevronRight, CircleDollarSign, ClipboardList, LayoutDashboard, LogOut, Menu, Search, Users, X } from "lucide-react";
+import { ArrowLeft, Bell, Building2, CalendarDays, ChevronRight, ClipboardList, LayoutDashboard, Menu, Search, Users, X } from "lucide-react";
 
 type Section = "overview" | "requests" | "clients" | "partners";
 type RequestStatus = "Nova" | "Em análise" | "Proposta enviada" | "Confirmada" | "Concluída";
