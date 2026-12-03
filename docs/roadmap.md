@@ -33,7 +33,8 @@
 
 ## Etapa 4 — Publicação
 - [x] Workflow de compilação automatizada adicionado ao GitHub.
-- [ ] Confirmar execução bem-sucedida do workflow.
+- [x] Build de produção do front-end aprovado pelo GitHub Actions (revisão `6f494ed`).
+- [ ] Validar novamente após as últimas alterações e testar a Edge Function separadamente.
 - [ ] Escolher e configurar hospedagem / importação Lovable.
 - [ ] Configurar domínio, DNS e variáveis de ambiente.
 - [ ] Revisar SEO, acessibilidade, desempenho e segurança.
