@@ -39,7 +39,7 @@ const content = {
     processTitle: "Atención en cada etapa", processIntro: "Un proceso claro y discreto, pensado según sus necesidades.", processSteps: [{title:"Usted nos cuenta",body:"Comparta su idea, preferencias y los detalles importantes."},{title:"Evaluamos",body:"Analizamos posibilidades, socios y condiciones para su solicitud."},{title:"Usted decide",body:"Presentamos una propuesta para su aprobación antes de confirmar."}], processNote: "Cada solicitud se evalúa individualmente. Servicios, disponibilidad, precios y condiciones están sujetos a confirmación."
     note: "Atención personalizada. Experiencias sin fronteras."
   }
-} satisfies Record<Language, {eyebrow:string;title:string;intro:string;cta:string;services:string;description:string;items:string[];note:string}>;
+} satisfies Record<Language, {eyebrow:string;title:string;intro:string;cta:string;services:string;description:string;items:string[];serviceDetails:string[];processTitle:string;processIntro:string;processSteps:{title:string;body:string}[];processNote:string;note:string}>;
 
 export default function App() {
   const [language, setLanguage] = useState<Language>("PT");
