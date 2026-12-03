@@ -45,7 +45,7 @@ export default function App() {
       <nav className={menuOpen ? "nav nav-open" : "nav"}>
         <a href="#essencia" onClick={() => setMenuOpen(false)}>A Mama Quina</a>
         <a href="#servicos" onClick={() => setMenuOpen(false)}>{t.services}</a>
-        <a className="contact-link" href="mailto:contato@mamaquina.com">Contact <ArrowUpRight size={15}/></a>
+        <a className="contact-link" href="#contato">Contact <ArrowUpRight size={15}/></a>
       </nav>
       <div className="header-actions"><Globe2 size={16}/>
         {(["PT","EN","ES"] as Language[]).map(lang => <button key={lang} className={language===lang?"language active":"language"} onClick={()=>setLanguage(lang)}>{lang}</button>)}
@@ -66,6 +66,7 @@ export default function App() {
       <div className="section-heading"><p className="eyebrow">THE ART OF CONCIERGE</p><h2>{t.services}</h2><p>{t.description}</p></div>
       <div className="service-list">{t.items.map((item,index)=><div className="service-item" key={item}><span>0{index+1}</span><h3>{item}</h3><ArrowUpRight size={19}/></div>)}</div>
     </section>
+    <section className="contact-section" id="contato"><p className="eyebrow">MAMA QUINA · PRIVATE CONCIERGE</p><h2>Vamos planejar algo extraordinário?</h2><p>Entre em contato para apresentar sua ideia. Nossa equipe retornará para compreender sua necessidade e avaliar as possibilidades.</p><span>Canal oficial de atendimento em configuração.</span></section>
     <footer className="site-footer"><a className="wordmark" href="#">MAMA QUINA<span>®</span></a><p>{t.note}</p><span>© {new Date().getFullYear()} MAMA QUINA</span></footer>
   </main>;
 }
