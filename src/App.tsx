@@ -43,7 +43,7 @@ export default function App() {
     <header className="site-header">
       <a className="wordmark" href="#">MAMA QUINA<span>®</span></a>
       <nav className={menuOpen ? "nav nav-open" : "nav"}>
-        <a href="#essencia" onClick={() => setMenuOpen(false)}>A Mama Quina</a>
+        <a href="#essencia" onClick={() => setMenuOpen(false)}>{language === "PT" ? "A Mama Quina" : language === "EN" ? "About Mama Quina" : "Sobre Mama Quina"}</a>
         <a href="#servicos" onClick={() => setMenuOpen(false)}>{t.services}</a>
         <a className="contact-link" href="#contato" onClick={() => setMenuOpen(false)}>{language === "PT" ? "Contato" : language === "EN" ? "Contact" : "Contacto"} <ArrowUpRight size={15}/></a>
       </nav>
