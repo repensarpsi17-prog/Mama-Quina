@@ -63,9 +63,27 @@ Deno.serve(async (request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+  const { data: client, error: clientError } = await supabase
+    .from("clients")
+    .upsert({
+      full_name: name,
+      email,
+      country,
+      preferred_language: language,
+      consent_at: new Date().toISOString(),
+    }, { onConflict: "email" })
+    .select("id")
+    .single();
+
+  if (clientError || !client) {
+    console.error("Client upsert failed", clientError?.message);
+    return reply(500, { error: "Unable to submit request right now." });
+  }
+
   const { data, error } = await supabase
     .from("concierge_requests")
     .insert({
+      client_id: client.id,
       client_name: name,
       client_email: email,
       country,
