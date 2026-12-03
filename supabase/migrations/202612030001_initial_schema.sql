@@ -38,8 +38,20 @@ as $$
   );
 $$;
 
+create table public.clients (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null check (char_length(full_name) between 2 and 120),
+  email text not null unique check (char_length(email) <= 254),
+  country text not null check (char_length(country) between 2 and 80),
+  preferred_language text not null default 'PT' check (preferred_language in ('PT','EN','ES')),
+  consent_at timestamptz not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table public.concierge_requests (
   id uuid primary key default gen_random_uuid(),
+  client_id uuid references public.clients(id) on delete set null,
   reference_code text not null unique default ('MQ-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))),
   client_name text not null check (char_length(client_name) between 2 and 120),
   client_email text not null check (char_length(client_email) <= 254),
@@ -87,6 +99,7 @@ create index partners_category_status_idx
   on public.partners(category, verification_status);
 
 alter table public.staff_profiles enable row level security;
+alter table public.clients enable row level security;
 alter table public.concierge_requests enable row level security;
 alter table public.partners enable row level security;
 alter table public.audit_events enable row level security;
@@ -95,6 +108,17 @@ create policy "Staff can view own profile"
   on public.staff_profiles for select
   to authenticated
   using (user_id = auth.uid());
+
+create policy "Staff can view clients"
+  on public.clients for select
+  to authenticated
+  using (public.is_staff());
+
+create policy "Staff can update clients"
+  on public.clients for update
+  to authenticated
+  using (public.is_staff())
+  with check (public.is_staff());
 
 create policy "Staff can view requests"
   on public.concierge_requests for select
