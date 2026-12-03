@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { ArrowLeft, Bell, Building2, CalendarDays, ChevronRight, ClipboardList, LayoutDashboard, Menu, Search, Users, X } from "lucide-react";
 
 type Section = "overview" | "requests" | "clients" | "partners";
@@ -77,7 +77,7 @@ export default function Admin() {
 function RequestTable({ requests, statuses, setStatuses }: {
   requests: typeof demoRequests;
   statuses: Record<string, RequestStatus>;
-  setStatuses: React.Dispatch<React.SetStateAction<Record<string, RequestStatus>>>;
+  setStatuses: Dispatch<SetStateAction<Record<string, RequestStatus>>>;
 }) {
   const options: RequestStatus[] = ["Nova", "Em análise", "Proposta enviada", "Confirmada", "Concluída"];
   return <div className="admin-table-wrap"><table><thead><tr><th>CÓDIGO</th><th>CLIENTE</th><th>SOLICITAÇÃO</th><th>DATA</th><th>STATUS</th></tr></thead><tbody>{requests.map((item) => <tr key={item.id}><td className="admin-code">{item.id}</td><td><strong>{item.client}</strong></td><td>{item.service}</td><td>{item.date}</td><td><select className="admin-status-select" value={statuses[item.id] ?? item.status} onChange={(event) => setStatuses((current) => ({ ...current, [item.id]: event.target.value as RequestStatus }))}>{options.map((option) => <option key={option}>{option}</option>)}</select></td></tr>)}</tbody></table>{requests.length === 0 && <p className="admin-empty">Nenhuma solicitação encontrada.</p>}</div>;
