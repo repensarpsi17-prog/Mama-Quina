@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
+import Admin from "./Admin";
 
 type Language = "PT" | "EN" | "ES";
 const content = {
@@ -12,7 +13,7 @@ const content = {
     description: "Soluções personalizadas, com uma rede de parceiros selecionados e atenção em cada etapa.",
     items: ["Viagens & experiências", "Mobilidade executiva", "Gastronomia & eventos", "Lifestyle & solicitações especiais"],
     serviceDetails: ["Planejamento de viagens, hospedagens especiais e experiências sob medida.", "Apoio na organização de traslados, motoristas e deslocamentos executivos.", "Pesquisa e planejamento de experiências gastronômicas, celebrações e eventos.", "Solicitações personalizadas, conveniências e experiências alinhadas ao seu estilo."],
-    processTitle: "Cuidado em cada etapa", processIntro: "Um processo claro, discreto e pensado em torno da sua necessidade.", processSteps: [{title:"Você compartilha",body:"Conte o que deseja, suas preferências e os detalhes importantes."},{title:"Nós avaliamos",body:"Analisamos possibilidades, parceiros e condições para sua solicitação."},{title:"Você decide",body:"Apresentamos a proposta para sua aprovação antes de qualquer confirmação."}], processNote: "Cada solicitação é analisada individualmente. Serviços, disponibilidade, valores e condições dependem de confirmação."
+    processTitle: "Cuidado em cada etapa", processIntro: "Um processo claro, discreto e pensado em torno da sua necessidade.", processSteps: [{title:"Você compartilha",body:"Conte o que deseja, suas preferências e os detalhes importantes."},{title:"Nós avaliamos",body:"Analisamos possibilidades, parceiros e condições para sua solicitação."},{title:"Você decide",body:"Apresentamos a proposta para sua aprovação antes de qualquer confirmação."}], processNote: "Cada solicitação é analisada individualmente. Serviços, disponibilidade, valores e condições dependem de confirmação.",
     note: "Atendimento personalizado. Experiências sem fronteiras."
   },
   EN: {
@@ -24,7 +25,7 @@ const content = {
     description: "Tailored solutions through a carefully selected partner network, with attention at every step.",
     items: ["Travel & experiences", "Executive mobility", "Dining & events", "Lifestyle & special requests"],
     serviceDetails: ["Travel planning, distinctive stays and thoughtfully tailored experiences.", "Assistance arranging transfers, drivers and executive transportation.", "Research and planning for dining, celebrations and special events.", "Personal requests, lifestyle assistance and experiences shaped around you."],
-    processTitle: "Care at every step", processIntro: "A clear, discreet process shaped around your needs.", processSteps: [{title:"You share",body:"Tell us what you have in mind, your preferences and key details."},{title:"We explore",body:"We review possibilities, partners and conditions for your request."},{title:"You decide",body:"We present a proposal for your approval before anything is confirmed."}], processNote: "Every request is reviewed individually. Services, availability, prices and terms are subject to confirmation."
+    processTitle: "Care at every step", processIntro: "A clear, discreet process shaped around your needs.", processSteps: [{title:"You share",body:"Tell us what you have in mind, your preferences and key details."},{title:"We explore",body:"We review possibilities, partners and conditions for your request."},{title:"You decide",body:"We present a proposal for your approval before anything is confirmed."}], processNote: "Every request is reviewed individually. Services, availability, prices and terms are subject to confirmation.",
     note: "Personal attention. Experiences without borders."
   },
   ES: {
@@ -36,7 +37,7 @@ const content = {
     description: "Soluciones personalizadas con una red de socios seleccionados y atención en cada etapa.",
     items: ["Viajes & experiencias", "Movilidad ejecutiva", "Gastronomía & eventos", "Lifestyle & solicitudes especiales"],
     serviceDetails: ["Planificación de viajes, alojamientos especiales y experiencias a medida.", "Apoyo para organizar traslados, conductores y movilidad ejecutiva.", "Búsqueda y planificación de experiencias gastronómicas, celebraciones y eventos.", "Solicitudes personalizadas, asistencia lifestyle y experiencias a su estilo."],
-    processTitle: "Atención en cada etapa", processIntro: "Un proceso claro y discreto, pensado según sus necesidades.", processSteps: [{title:"Usted nos cuenta",body:"Comparta su idea, preferencias y los detalles importantes."},{title:"Evaluamos",body:"Analizamos posibilidades, socios y condiciones para su solicitud."},{title:"Usted decide",body:"Presentamos una propuesta para su aprobación antes de confirmar."}], processNote: "Cada solicitud se evalúa individualmente. Servicios, disponibilidad, precios y condiciones están sujetos a confirmación."
+    processTitle: "Atención en cada etapa", processIntro: "Un proceso claro y discreto, pensado según sus necesidades.", processSteps: [{title:"Usted nos cuenta",body:"Comparta su idea, preferencias y los detalles importantes."},{title:"Evaluamos",body:"Analizamos posibilidades, socios y condiciones para su solicitud."},{title:"Usted decide",body:"Presentamos una propuesta para su aprobación antes de confirmar."}], processNote: "Cada solicitud se evalúa individualmente. Servicios, disponibilidad, precios y condiciones están sujetos a confirmación.",
     note: "Atención personalizada. Experiencias sin fronteras."
   }
 } satisfies Record<Language, {eyebrow:string;title:string;intro:string;cta:string;services:string;description:string;items:string[];serviceDetails:string[];processTitle:string;processIntro:string;processSteps:{title:string;body:string}[];processNote:string;note:string}>;
@@ -45,6 +46,7 @@ export default function App() {
   const [language, setLanguage] = useState<Language>("PT");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = content[language];
+  if (window.location.pathname.startsWith("/admin")) return <Admin />;
   return <main>
     <header className="site-header">
       <a className="wordmark" href="#">MAMA QUINA<span>®</span></a>
