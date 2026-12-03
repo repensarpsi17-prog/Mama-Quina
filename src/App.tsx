@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
 import Admin from "./Admin";
+import RequestForm from "./RequestForm";
 
 type Language = "PT" | "EN" | "ES";
 const content = {
@@ -76,7 +77,7 @@ export default function App() {
       <div className="service-list">{t.items.map((item,index)=><article className="service-item" key={item}><span>0{index+1}</span><div><h3>{item}</h3><p>{t.serviceDetails[index]}</p></div><ArrowUpRight size={19}/></article>)}</div>
     </section>
     <section className="process-section" id="como-funciona"><div className="process-heading"><p className="eyebrow">A MAMA QUINA EXPERIENCE</p><h2>{t.processTitle}</h2><p>{t.processIntro}</p></div><div className="process-grid">{t.processSteps.map((step,index)=><article className="process-card" key={step.title}><span>0{index+1}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div><p className="process-note">{t.processNote}</p></section>
-    <section className="contact-section" id="contato"><p className="eyebrow">MAMA QUINA · PRIVATE CONCIERGE</p><h2>{language === "PT" ? "Vamos planejar algo extraordinário?" : language === "EN" ? "Shall we plan something extraordinary?" : "¿Planeamos algo extraordinario?"}</h2><p>{language === "PT" ? "Apresente sua ideia. Nossa equipe irá compreender sua necessidade e avaliar as melhores possibilidades com atenção personalizada." : language === "EN" ? "Tell us about your idea. Our team will understand your needs and explore the best possibilities with personal attention." : "Cuéntenos su idea. Nuestro equipo comprenderá sus necesidades y evaluará las mejores posibilidades con atención personalizada."}</p><span>{language === "PT" ? "Canal oficial de atendimento em configuração." : language === "EN" ? "Official contact channel being set up." : "Canal oficial de atención en configuración."}</span></section>
+    <RequestForm language={language} />
     <footer className="site-footer"><a className="wordmark" href="#">MAMA QUINA<span>®</span></a><p>{t.note}</p><span>© {new Date().getFullYear()} MAMA QUINA</span></footer>
   </main>;
 }
