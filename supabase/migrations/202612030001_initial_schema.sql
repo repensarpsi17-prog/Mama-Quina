@@ -31,7 +31,7 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1 from public.staff_profiles p
     where p.user_id = auth.uid() and p.active = true
