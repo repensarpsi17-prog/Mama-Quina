@@ -5,6 +5,7 @@ Deploy this function only after applying migration `202612030002_request_consent
 Required Supabase Edge Function secrets:
 - `SUPABASE_URL` (normally supplied by Supabase)
 - `SUPABASE_SERVICE_ROLE_KEY` (server-side secret only; never add to Vite variables or GitHub)
+- `ALLOWED_ORIGIN` (exact origin of the production website, e.g. `https://your-domain.example`)
 
 Deploy with the Supabase CLI:
 ```sh
