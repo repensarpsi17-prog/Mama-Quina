@@ -14,4 +14,4 @@ supabase functions deploy submit-request
 
 The public site must remain in demo mode until the function is deployed, its secrets are configured, the additive consent migration is applied, and an end-to-end test succeeds.
 
-Before public launch, add rate limiting / abuse protection and replace the permissive CORS origin with the final production website origin.
+The function accepts browser requests only when the request origin exactly matches `ALLOWED_ORIGIN`. Set that secret before deployment. Before public launch, also add rate limiting / abuse protection.
