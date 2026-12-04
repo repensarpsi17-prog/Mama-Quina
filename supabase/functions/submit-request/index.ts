@@ -91,6 +91,7 @@ Deno.serve(async (request) => {
       requested_period: period || null,
       details,
       language,
+      consent_at: new Date().toISOString(),
     })
     .select("reference_code")
     .single();

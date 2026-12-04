@@ -62,3 +62,18 @@
 .request-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
 .request-submit:disabled{opacity:.65;cursor:wait}
 .request-reference{padding:10px 14px;border:1px solid rgba(200,173,124,.45);display:inline-block}
+
+
+/* Authenticated administrative sign-in */
+.admin-login-shell{min-height:100vh;background:#171613;display:grid;place-items:center;padding:24px;color:#f5f0e7}
+.admin-login-card{width:min(100%,430px);background:#f5f0e7;color:#25231f;padding:38px;display:flex;flex-direction:column;gap:16px;border:1px solid rgba(200,173,124,.4)}
+.admin-login-card .admin-brand{padding:0 0 16px;color:#171613}
+.admin-login-card h1{font-family:"Playfair Display",serif;font-size:32px;font-weight:400;margin:0}
+.admin-login-card>p:not(.admin-eyebrow){font-size:12px;line-height:1.8;color:#766f64;margin:0}
+.admin-login-card label{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#645d52}
+.admin-login-card input{border:1px solid #d8d0c3;background:#fff;padding:13px;font:inherit;font-size:12px;color:#25231f}
+.admin-login-submit{border:0;background:#171613;color:#f5f0e7;padding:14px;font:inherit;font-size:11px;letter-spacing:.1em;cursor:pointer}
+.admin-login-submit:disabled{opacity:.6;cursor:wait}
+.admin-login-card>a{font-size:10px;color:#92784d;text-align:center;margin-top:4px}
+.admin-login-error{background:#f8e9e5;color:#994b3d;border:1px solid #e7c9c1;padding:11px;font-size:10px;line-height:1.6}
+.admin-cell-sub{display:block;color:#948b7f;font-size:9px;margin-top:5px}
