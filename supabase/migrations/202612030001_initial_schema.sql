@@ -30,8 +30,8 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
-as $$
+set search_path = ''
+as $
   select exists (
     select 1 from public.staff_profiles p
     where p.user_id = auth.uid() and p.active = true
@@ -103,6 +103,19 @@ alter table public.clients enable row level security;
 alter table public.concierge_requests enable row level security;
 alter table public.partners enable row level security;
 alter table public.audit_events enable row level security;
+
+revoke execute on function public.is_staff() from public;
+revoke execute on function public.is_staff() from anon;
+grant execute on function public.is_staff() to authenticated;
+
+-- Explicit table privileges: RLS policies below still decide which rows are visible.
+revoke all on table public.staff_profiles, public.clients, public.concierge_requests,
+  public.partners, public.audit_events from anon, authenticated;
+grant select on table public.staff_profiles to authenticated;
+grant select, update on table public.clients to authenticated;
+grant select, update on table public.concierge_requests to authenticated;
+grant select, insert, update on table public.partners to authenticated;
+grant select on table public.audit_events to authenticated;
 
 create policy "Staff can view own profile"
   on public.staff_profiles for select
